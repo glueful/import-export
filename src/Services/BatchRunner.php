@@ -212,11 +212,11 @@ class BatchRunner
         $this->batches->complete($batchUuid, 0, 1);
         $this->events?->dispatch(new ImportExportBatchFailed(
             (string) $job['uuid'],
-                $batchUuid,
-                (string) $job['type'],
-                (string) $job['adapter'],
-                $message,
-            ));
+            $batchUuid,
+            (string) $job['type'],
+            (string) $job['adapter'],
+            $message,
+        ));
         $this->rollUpJob((string) $job['uuid']);
     }
 

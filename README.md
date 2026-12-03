@@ -256,7 +256,8 @@ job back to `queued`. Retry is refused unless the adapter implements
 
 ## HTTP API
 
-Routes are mounted under `/import-export` when `routes_enabled` is true. All routes
+Routes are mounted under `/import-export` while the `import_export.routes_enabled` route switch
+(`IMPORT_EXPORT_ROUTES_ENABLED`, default `true`) is on. All routes
 require `auth` plus the listed permission (fail-closed).
 
 | Method | Path | Permission | Description |
@@ -370,7 +371,7 @@ currently has no effect.
 | Key | Default | Status | Purpose |
 | --- | --- | --- | --- |
 | `enabled` | `true` | Reserved | Extension-level enable flag (not currently consulted). |
-| `routes_enabled` | `true` | Wired | Set to `false` for service/CLI-only installs. |
+| `routes_enabled` | `env('IMPORT_EXPORT_ROUTES_ENABLED', true)` | Wired | Route switch: set to `false` for service/CLI-only installs or hosts that mount their own API. Part of the cached route table's signature, so flipping it rebuilds the table. |
 | `queue` | `import-export` | Wired | Queue name used for batch jobs. |
 | `source_disk` | `uploads` | Wired | HTTP/CLI default source disk. |
 | `source_roots` | `[]` | Wired | Optional disk-to-local-root map for import sources; otherwise each disk resolves under `<base>/<disk>`. |
