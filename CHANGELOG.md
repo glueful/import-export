@@ -6,6 +6,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-03
+
 ### Added
 - **`import_export.routes_enabled` route switch** (`IMPORT_EXPORT_ROUTES_ENABLED`, default on) for
   the extension's HTTP routes (the `/import-export` adapter, job, report, retry and failed-record
