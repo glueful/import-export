@@ -3,7 +3,10 @@
 declare(strict_types=1);
 
 return [
-    'routes_enabled' => true,
+    // HTTP routes. A framework route switch (folded into the cached route table's signature),
+    // so flipping IMPORT_EXPORT_ROUTES_ENABLED rebuilds the table. Off removes every route this
+    // extension registers while keeping its services, for hosts that mount their own API.
+    'routes_enabled' => env('IMPORT_EXPORT_ROUTES_ENABLED', true),
     'source_disk' => 'uploads',
     'source_roots' => [],
     'result_disk' => 'local',

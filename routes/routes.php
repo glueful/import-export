@@ -12,6 +12,12 @@ use Glueful\Routing\Router;
 
 /** @var Router $router Router instance injected by the extension service provider. */
 
+// Framework route switch (declared by the provider, part of the cached route table's signature):
+// off registers none of this extension's routes.
+if (!$router->routeSwitchEnabled('import_export.routes_enabled')) {
+    return;
+}
+
 $router->group(['prefix' => '/import-export', 'middleware' => ['auth']], function (Router $router): void {
     // Adapters
     $router->get('/adapters', [ImportExportAdapterController::class, 'index'])
